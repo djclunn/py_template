@@ -56,14 +56,14 @@ def get_console_handler(level: int):
     return console_handler
 
 
-def get_rotating_file_handler(level: int, log_file: Path):
-    log_file.mkdir(parents=True, exist_ok=True)
+def get_rotating_file_handler(level: int, log_path: Path | str):
+    log_path = Path(log_path)
     for_file = logging.Formatter(
         "%(asctime)s | %(levelname)s | %(name)s:%(lineno)d | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
     )
     file_handler = RotatingFileHandler(
-        filename=log_file,
+        filename=log_path,
         maxBytes=5 * 1024 * 1024,  # 5 MB
         backupCount=3,
         encoding="utf-8",
@@ -75,7 +75,7 @@ def get_rotating_file_handler(level: int, log_file: Path):
 
 def initialize_logging(
     level: int = logging.INFO,
-    log_file: Path | None = None,
+    log_file: Path | str | None = None,
     file_logger_name: str | None = None,
 ) -> None:
     console_handler = get_console_handler(level=level)
@@ -91,5 +91,5 @@ def initialize_logging(
         # will log in file what goes to root unless given a new name in file_logger_name
         # if given new name will only log in file messages that are sent to that named logger
         file_logger = logging.getLogger(file_logger_name)  # None is the same as root
-        file_handler = get_rotating_file_handler(level=level, log_file=log_file)
+        file_handler = get_rotating_file_handler(level=level, log_path=log_file)
         file_logger.addHandler(file_handler)

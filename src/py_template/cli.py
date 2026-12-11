@@ -2,9 +2,13 @@ import argparse
 
 
 def main(argv: None | list[str] = None) -> None:
+    """
+    Quick sanity test for cli arg parse
+    """
     argv = ["-m", "HELLO"]
     args = cli_get_args(argv=argv)
     # can't use logger before parsing CLI args
+    # so we use print here
     print(f"Got argument {args.the_arg}")
 
 def cli_get_args(argv: None | list[str] = None):

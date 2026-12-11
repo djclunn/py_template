@@ -1,0 +1,1 @@
+2026-12-11 13:41:54 | INFO | __main__:13 | Got args `Namespace(log_file='test.log', log_level='INFO', the_arg='ARRRRG')`

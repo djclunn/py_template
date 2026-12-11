@@ -9,9 +9,12 @@ logger = logging.getLogger(__name__)
 
 def main(argv: None | list[str] = None) -> int:
     args = cli_get_args(argv)
-    initialize_logging(level=args.log_level)
+    initialize_logging(level=args.log_level, log_file=args.log_file)
+    logger.info("Got args `%s`", args)
     return 0
     
 
 if __name__ == "__main__":
-    main()
+    args = ["-m", "HELLO"]
+    args = ["-m", "ARRRRG", "--log-file", "test.log"]
+    main(args)
