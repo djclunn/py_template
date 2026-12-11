@@ -49,7 +49,7 @@ def validate_level_str(level: str) -> int:
 
 
 def get_console_handler(level: int):
-    for_console = logging.Formatter("%(levelname)s | %(name)s | %(message)s")
+    for_console = logging.Formatter("%(levelname)s | %(filename)s:%(lineno)d | %(message)s")
     console_handler = logging.StreamHandler()
     console_handler.setLevel(level)
     console_handler.setFormatter(for_console)
@@ -59,7 +59,7 @@ def get_console_handler(level: int):
 def get_rotating_file_handler(level: int, log_path: Path | str):
     log_path = Path(log_path)
     for_file = logging.Formatter(
-        "%(asctime)s | %(levelname)s | %(name)s:%(lineno)d | %(message)s",
+        "%(asctime)s | %(levelname)s | %(filename)s:%(lineno)d | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
     )
     file_handler = RotatingFileHandler(

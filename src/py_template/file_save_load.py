@@ -1,8 +1,11 @@
 
 from datetime import date, datetime
 import json
+import logging
 from pathlib import Path
 from typing import Any
+
+logger = logging.getLogger(__name__)
 
 from py_template.data_model import Entry
 

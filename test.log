@@ -1,1 +1,4 @@
 2026-12-11 13:41:54 | INFO | __main__:13 | Got args `Namespace(log_file='test.log', log_level='INFO', the_arg='ARRRRG')`
+2026-12-11 13:52:29 | INFO | __main__:13 | Got args `Namespace(log_file='test.log', log_level='INFO', the_arg='ARRRRG')`
+2026-12-11 13:57:22 | INFO | main.py:13 | Got args `Namespace(log_file='test.log', log_level='INFO', the_arg='ARRRRG')`
+2026-12-11 13:58:08 | INFO | main.py:13 | Got args `Namespace(log_file='test.log', log_level='INFO', the_arg='ARRRRG')`
