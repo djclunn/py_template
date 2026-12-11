@@ -37,23 +37,24 @@ from pathlib import Path
 #     },
 # }
 
+
 def validate_level_str(level: str) -> int:
     # assuming loglevel is bound to the string value obtained from the
     # command line argument. Convert to upper case to allow the user to
     # specify --log=DEBUG or --log=debug
     numeric_level = getattr(logging, level.upper(), None)
     if not isinstance(numeric_level, int):
-        raise ValueError('Invalid log level: %s' % level)
+        raise ValueError("Invalid log level: %s" % level)
     return numeric_level
 
+
 def get_console_handler(level: int):
-    for_console = logging.Formatter(
-        "%(levelname)s | %(name)s | %(message)s"
-    )
+    for_console = logging.Formatter("%(levelname)s | %(name)s | %(message)s")
     console_handler = logging.StreamHandler()
     console_handler.setLevel(level)
     console_handler.setFormatter(for_console)
     return console_handler
+
 
 def get_rotating_file_handler(level: int, log_file: Path):
     log_file.mkdir(parents=True, exist_ok=True)
@@ -63,15 +64,20 @@ def get_rotating_file_handler(level: int, log_file: Path):
     )
     file_handler = RotatingFileHandler(
         filename=log_file,
-        maxBytes= 5 * 1024 * 1024, # 5 MB
-        backupCount=3
-        encoding='utf-8'
+        maxBytes=5 * 1024 * 1024,  # 5 MB
+        backupCount=3,
+        encoding="utf-8",
     )
     file_handler.setLevel(level)
     file_handler.setFormatter(for_file)
     return file_handler
 
-def initialize_logging(level: int = logging.INFO, log_file: Path | None = None, file_logger_name: str | None = None) -> None:
+
+def initialize_logging(
+    level: int = logging.INFO,
+    log_file: Path | None = None,
+    file_logger_name: str | None = None,
+) -> None:
     console_handler = get_console_handler(level=level)
 
     # root logger inherits messages from all the named loggers
@@ -84,6 +90,6 @@ def initialize_logging(level: int = logging.INFO, log_file: Path | None = None, 
     if log_file:
         # will log in file what goes to root unless given a new name in file_logger_name
         # if given new name will only log in file messages that are sent to that named logger
-        file_logger = logging.getLogger(file_logger_name) # None is the same as root
+        file_logger = logging.getLogger(file_logger_name)  # None is the same as root
         file_handler = get_rotating_file_handler(level=level, log_file=log_file)
         file_logger.addHandler(file_handler)

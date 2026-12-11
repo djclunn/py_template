@@ -1,13 +1,11 @@
 import argparse
-import logging
 
-logger = logging.getLogger(__name__)
 
 def main(argv: None | list[str] = None) -> None:
-    my_arg = "HELLO"
-    argv = [my_arg]
+    argv = ["-m", "HELLO"]
     args = cli_get_args(argv=argv)
-    logger.info(f"Got argument {args.the_arg}")
+    # can't use logger before parsing CLI args
+    print(f"Got argument {args.the_arg}")
 
 def cli_get_args(argv: None | list[str] = None):
     parser = argparse.ArgumentParser(description="Find and parse logs into sqlite DB")
