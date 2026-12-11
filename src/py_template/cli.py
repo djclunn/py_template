@@ -13,6 +13,10 @@ def cli_get_args(argv: None | list[str] = None):
     parser = argparse.ArgumentParser(description="Find and parse logs into sqlite DB")
 
     parser.add_argument(
+        "--log-file",
+        help="Log to file in addition to console"
+    )
+    parser.add_argument(
         "--log-level",
         default="INFO",
     )
